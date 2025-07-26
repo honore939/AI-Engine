@@ -2,42 +2,42 @@
 export const products = [
   {
     id: '1',
-    name: 'Apple iPhone 15',
-    category: 'Electronics',
+    name: 'Telefoni ya Apple iPhone 15',
+    category: 'Ibikoresho bya elegitoronike',
     sku: 'IP15-001',
     buyPrice: 800,
     sellPrice: 1200,
     quantity: 25,
-    description: 'Latest iPhone model with advanced features',
+    description: 'Telefoni igezweho ya iPhone ifite ibintu byinshi',
     supplier: 'Apple Inc.',
     dateAdded: '2024-01-15',
-    status: 'Active'
+    status: 'Irakora'
   },
   {
     id: '2',
-    name: 'Samsung Galaxy S24',
-    category: 'Electronics',
+    name: 'Telefoni ya Samsung Galaxy S24',
+    category: 'Ibikoresho bya elegitoronike',
     sku: 'SG24-002',
     buyPrice: 700,
     sellPrice: 1100,
     quantity: 18,
-    description: 'Premium Android smartphone',
+    description: 'Telefoni nziza ya Android',
     supplier: 'Samsung Electronics',
     dateAdded: '2024-01-20',
-    status: 'Active'
+    status: 'Irakora'
   },
   {
     id: '3',
-    name: 'MacBook Air M3',
-    category: 'Computers',
+    name: 'Mudasobwa MacBook Air M3',
+    category: 'Mudasobwa',
     sku: 'MBA-003',
     buyPrice: 1000,
     sellPrice: 1500,
     quantity: 12,
-    description: 'Lightweight laptop with M3 chip',
+    description: 'Mudasobwa yoroshye ifite chip ya M3',
     supplier: 'Apple Inc.',
     dateAdded: '2024-02-01',
-    status: 'Active'
+    status: 'Irakora'
   }
 ];
 
@@ -45,39 +45,39 @@ export const products = [
 export const transactions = [
   {
     id: '1',
-    type: 'sale',
+    type: 'kugurisha',
     productId: '1',
-    productName: 'Apple iPhone 15',
+    productName: 'Telefoni ya Apple iPhone 15',
     quantity: 2,
     unitPrice: 1200,
     totalAmount: 2400,
-    customerName: 'John Doe',
+    customerName: 'ARASUBIZWA Honore',
     date: '2024-01-25',
-    status: 'Completed'
+    status: 'Byarangiye'
   },
   {
     id: '2',
-    type: 'purchase',
+    type: 'kugura',
     productId: '2',
-    productName: 'Samsung Galaxy S24',
+    productName: 'Telefoni ya Samsung Galaxy S24',
     quantity: 10,
     unitPrice: 700,
     totalAmount: 7000,
     supplierName: 'Samsung Electronics',
     date: '2024-01-22',
-    status: 'Completed'
+    status: 'Byarangiye'
   },
   {
     id: '3',
-    type: 'sale',
+    type: 'kugurisha',
     productId: '3',
-    productName: 'MacBook Air M3',
+    productName: 'Mudasobwa MacBook Air M3',
     quantity: 1,
     unitPrice: 1500,
     totalAmount: 1500,
-    customerName: 'Jane Smith',
+    customerName: 'UWIMANA Marie',
     date: '2024-02-05',
-    status: 'Completed'
+    status: 'Byarangiye'
   }
 ];
 
@@ -85,39 +85,39 @@ export const transactions = [
 export const expenses = [
   {
     id: '1',
-    category: 'Rent',
-    description: 'Office rent for January',
+    category: 'Ubukode',
+    description: 'Ubukode bw\'ibiro mu kwezi kwa mbere',
     amount: 2000,
     date: '2024-01-01',
-    paymentMethod: 'Bank Transfer',
-    status: 'Paid'
+    paymentMethod: 'Kohereza mu banki',
+    status: 'Byishyuwe'
   },
   {
     id: '2',
-    category: 'Utilities',
-    description: 'Electricity bill',
+    category: 'Amashanyarazi',
+    description: 'Fagitire y\'amashanyarazi',
     amount: 150,
     date: '2024-01-15',
-    paymentMethod: 'Credit Card',
-    status: 'Paid'
+    paymentMethod: 'Ikarita y\'inguzanyo',
+    status: 'Byishyuwe'
   },
   {
     id: '3',
-    category: 'Marketing',
-    description: 'Social media advertising',
+    category: 'Kwamamaza',
+    description: 'Kwamamaza ku mbuga nkoranyambaga',
     amount: 500,
     date: '2024-01-20',
     paymentMethod: 'PayPal',
-    status: 'Paid'
+    status: 'Byishyuwe'
   },
   {
     id: '4',
-    category: 'Supplies',
-    description: 'Office supplies and stationery',
+    category: 'Ibikoresho',
+    description: 'Ibikoresho by\'ibiro n\'impapuro',
     amount: 200,
     date: '2024-02-01',
-    paymentMethod: 'Cash',
-    status: 'Paid'
+    paymentMethod: 'Amafaranga',
+    status: 'Byishyuwe'
   }
 ];
 
@@ -132,24 +132,89 @@ export const dashboardStats = {
   recentTransactions: [
     {
       id: 1,
-      type: 'sale',
-      description: 'Sale of iPhone 15 to John Doe',
+      type: 'kugurisha',
+      description: 'Kugurisha iPhone 15 kuri ARASUBIZWA Honore',
       amount: 1200,
       timestamp: '2024-02-10T14:32:00'
     },
     {
       id: 2,
-      type: 'expense',
-      description: 'Office supplies purchase',
+      type: 'amafaranga_yasohotse',
+      description: 'Kugura ibikoresho by\'ibiro',
       amount: -200,
       timestamp: '2024-02-10T11:15:00'
     },
     {
       id: 3,
-      type: 'sale',
-      description: 'MacBook Air sale to Jane Smith',
+      type: 'kugurisha',
+      description: 'Kugurisha MacBook Air kuri UWIMANA Marie',
       amount: 1500,
       timestamp: '2024-02-09T16:45:00'
     }
   ]
 };
+
+// Notifications system for manager
+export const notifications = [
+  {
+    id: 1,
+    type: 'info',
+    title: 'Amakuru mashya',
+    message: 'Sisitemu izakorwa maintenance ejo nijoro saa 4.',
+    time: '2 amasaha ashize',
+    unread: true,
+    priority: 'normal',
+    recipients: ['all']
+  },
+  {
+    id: 2,
+    type: 'success',
+    title: 'Igurisha ryagenze neza',
+    message: 'Igurisha rya iPhone 15 ryarangiye neza.',
+    time: '5 amasaha ashize',
+    unread: true,
+    priority: 'normal',
+    recipients: ['sales_team']
+  },
+  {
+    id: 3,
+    type: 'warning',
+    title: 'Ibicuruzwa bigiye kurangira',
+    message: 'Samsung Galaxy S24 igiye kurangira (18 gusa bisigaye).',
+    time: '1 umunsi ushize',
+    unread: true,
+    priority: 'high',
+    recipients: ['inventory_team', 'manager']
+  }
+];
+
+// Employee data for notifications
+export const employees = [
+  {
+    id: '1',
+    name: 'ARASUBIZWA Honore',
+    email: 'honore@tradeflow.rw',
+    phone: '+250790251138',
+    role: 'Umuyobozi',
+    department: 'Ubuyobozi',
+    avatar: '/kivumu.jpg'
+  },
+  {
+    id: '2',
+    name: 'UWIMANA Marie',
+    email: 'marie@tradeflow.rw',
+    phone: '+250788123456',
+    role: 'Umukozi w\'igurisha',
+    department: 'Igurisha',
+    avatar: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=150'
+  },
+  {
+    id: '3',
+    name: 'NIYONZIMA Jean',
+    email: 'jean@tradeflow.rw',
+    phone: '+250787654321',
+    role: 'Umukozi w\'ububiko',
+    department: 'Ububiko',
+    avatar: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=150'
+  }
+];

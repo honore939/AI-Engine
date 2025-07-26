@@ -1,48 +1,77 @@
-import React from 'react';
-import { Bell, Check, Clock, Info } from 'lucide-react';
+import React, { useState } from 'react';
+import { Bell, Check, Clock, Info, Send, Users, Mail, MessageSquare } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import { notifications, employees } from '../data/mockData';
+import toast from 'react-hot-toast';
 
 const Notifications = () => {
-  const notifications = [
-    {
-      id: 1,
+  const [showSendForm, setShowSendForm] = useState(false);
+  const [notificationForm, setNotificationForm] = useState({
+    title: '',
+    message: '',
+    type: 'info',
+    priority: 'normal',
+    recipients: [] as string[],
+    sendMethod: 'both' // email, sms, both
+  });
+
+  const handleSendNotification = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Simulate sending notification
+    const selectedEmployees = employees.filter(emp => 
+      notificationForm.recipients.includes(emp.id) || 
+      notificationForm.recipients.includes('all')
+    );
+    
+    let message = `Ubutumwa bwoherejwe ku bakozi ${selectedEmployees.length}`;
+    
+    if (notificationForm.sendMethod === 'email') {
+      message += ' binyuze kuri email';
+    } else if (notificationForm.sendMethod === 'sms') {
+      message += ' binyuze ku butumwa bugufi';
+    } else {
+      message += ' binyuze kuri email n\'ubutumwa bugufi';
+    }
+    
+    toast.success(message);
+    
+    // Reset form
+    setNotificationForm({
+      title: '',
+      message: '',
       type: 'info',
-      title: 'System Update',
-      message: 'The system will undergo maintenance tonight at 10 PM.',
-      time: '2 hours ago',
-      unread: true,
-    },
-    {
-      id: 2,
-      type: 'success',
-      title: 'Grade Update',
-      message: 'New grades have been posted for Physics class.',
-      time: '5 hours ago',
-      unread: true,
-    },
-    {
-      id: 3,
-      type: 'warning',
-      title: 'Attendance Alert',
-      message: 'Student John Doe has missed 3 consecutive classes.',
-      time: '1 day ago',
-      unread: true,
-    },
-  ];
+      priority: 'normal',
+      recipients: [],
+      sendMethod: 'both'
+    });
+    setShowSendForm(false);
+  };
 
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Notifications</h1>
-        <Button variant="ghost" size="sm">Mark all as read</Button>
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Amakuru</h1>
+        <div className="flex gap-3">
+          <Button variant="ghost" size="sm">Menya byose nk'abyasomwe</Button>
+          <Button 
+            variant="primary" 
+            size="sm" 
+            onClick={() => setShowSendForm(true)}
+            className="gap-2"
+          >
+            <Send className="h-4 w-4" />
+            Ohereza ubutumwa
+          </Button>
+        </div>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Bell className="h-5 w-5 text-blue-600" />
-            Recent Notifications
+            Amakuru ya vuba
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -88,15 +117,15 @@ const Notifications = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Notification Settings</CardTitle>
+          <CardTitle>Igenamiterere ry'amakuru</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Push Notifications</p>
+                <p className="font-medium">Amakuru y'ibanze</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Receive notifications in your browser
+                  Kwakira amakuru muri browser yawe
                 </p>
               </div>
               <label className="relative inline-flex cursor-pointer items-center">
@@ -107,9 +136,9 @@ const Notifications = () => {
 
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Email Digest</p>
+                <p className="font-medium">Amakuru kuri email</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Get a daily summary of your notifications
+                  Kwakira incamake y'amakuru buri munsi
                 </p>
               </div>
               <label className="relative inline-flex cursor-pointer items-center">
@@ -120,6 +149,187 @@ const Notifications = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Send Notification Modal */}
+      {showSendForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+          <div className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
+            <h2 className="mb-4 text-xl font-semibold">Ohereza ubutumwa ku bakozi</h2>
+            
+            <form onSubmit={handleSendNotification} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Umutwe w'ubutumwa
+                </label>
+                <input
+                  type="text"
+                  className="input mt-1"
+                  value={notificationForm.title}
+                  onChange={(e) => setNotificationForm({ ...notificationForm, title: e.target.value })}
+                  required
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Ubutumwa
+                </label>
+                <textarea
+                  className="input mt-1"
+                  rows={4}
+                  value={notificationForm.message}
+                  onChange={(e) => setNotificationForm({ ...notificationForm, message: e.target.value })}
+                  required
+                />
+              </div>
+              
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Ubwoko bw'ubutumwa
+                  </label>
+                  <select
+                    className="select mt-1"
+                    value={notificationForm.type}
+                    onChange={(e) => setNotificationForm({ ...notificationForm, type: e.target.value })}
+                  >
+                    <option value="info">Amakuru</option>
+                    <option value="success">Intsinzi</option>
+                    <option value="warning">Iburira</option>
+                    <option value="error">Ikosa</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Akamaro k'ubutumwa
+                  </label>
+                  <select
+                    className="select mt-1"
+                    value={notificationForm.priority}
+                    onChange={(e) => setNotificationForm({ ...notificationForm, priority: e.target.value })}
+                  >
+                    <option value="low">Gito</option>
+                    <option value="normal">Gisanzwe</option>
+                    <option value="high">Gikomeye</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Abakozi bazakira ubutumwa
+                </label>
+                <div className="space-y-2">
+                  <label className="flex items-center">
+                    <input
+                      type="checkbox"
+                      className="mr-2"
+                      checked={notificationForm.recipients.includes('all')}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setNotificationForm({ ...notificationForm, recipients: ['all'] });
+                        } else {
+                          setNotificationForm({ ...notificationForm, recipients: [] });
+                        }
+                      }}
+                    />
+                    Abakozi bose
+                  </label>
+                  
+                  {!notificationForm.recipients.includes('all') && employees.map(employee => (
+                    <label key={employee.id} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        className="mr-2"
+                        checked={notificationForm.recipients.includes(employee.id)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setNotificationForm({
+                              ...notificationForm,
+                              recipients: [...notificationForm.recipients, employee.id]
+                            });
+                          } else {
+                            setNotificationForm({
+                              ...notificationForm,
+                              recipients: notificationForm.recipients.filter(id => id !== employee.id)
+                            });
+                          }
+                        }}
+                      />
+                      <div className="flex items-center">
+                        <img
+                          src={employee.avatar}
+                          alt={employee.name}
+                          className="h-6 w-6 rounded-full mr-2"
+                        />
+                        <span>{employee.name} - {employee.role}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Uburyo bwo kohereza
+                </label>
+                <div className="mt-2 space-y-2">
+                  <label className="flex items-center">
+                    <input
+                      type="radio"
+                      name="sendMethod"
+                      value="email"
+                      className="mr-2"
+                      checked={notificationForm.sendMethod === 'email'}
+                      onChange={(e) => setNotificationForm({ ...notificationForm, sendMethod: e.target.value })}
+                    />
+                    <Mail className="h-4 w-4 mr-1" />
+                    Email gusa
+                  </label>
+                  <label className="flex items-center">
+                    <input
+                      type="radio"
+                      name="sendMethod"
+                      value="sms"
+                      className="mr-2"
+                      checked={notificationForm.sendMethod === 'sms'}
+                      onChange={(e) => setNotificationForm({ ...notificationForm, sendMethod: e.target.value })}
+                    />
+                    <MessageSquare className="h-4 w-4 mr-1" />
+                    Ubutumwa bugufi gusa
+                  </label>
+                  <label className="flex items-center">
+                    <input
+                      type="radio"
+                      name="sendMethod"
+                      value="both"
+                      className="mr-2"
+                      checked={notificationForm.sendMethod === 'both'}
+                      onChange={(e) => setNotificationForm({ ...notificationForm, sendMethod: e.target.value })}
+                    />
+                    <Users className="h-4 w-4 mr-1" />
+                    Email n'ubutumwa bugufi
+                  </label>
+                </div>
+              </div>
+              
+              <div className="flex justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setShowSendForm(false)}
+                >
+                  Hagarika
+                </Button>
+                <Button type="submit">
+                  Ohereza ubutumwa
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

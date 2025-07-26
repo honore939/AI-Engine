@@ -46,7 +46,7 @@ const Header = ({ onMenuClick }: HeaderProps) => {
             <input
               type="search"
               className="input pl-10"
-              placeholder="Search for products, transactions, etc."
+              placeholder="Shakisha ibicuruzwa, ibikorwa, n'ibindi..."
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
             />
@@ -92,9 +92,11 @@ const Header = ({ onMenuClick }: HeaderProps) => {
                 aria-label="User menu"
               >
                 <span className="sr-only">Open user menu</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white">
-                  T
-                </span>
+                <img
+                  className="h-8 w-8 rounded-full object-cover"
+                  src="/kivumu.jpg"
+                  alt="ARASUBIZWA Honore"
+                />
               </button>
             </div>
           </div>

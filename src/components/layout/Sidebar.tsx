@@ -100,9 +100,11 @@ const Sidebar = ({ open, setOpen }: SidebarProps) => {
         <div className="border-t border-gray-200 p-4 dark:border-gray-700">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white">
-                T
-              </span>
+              <img
+                className="h-8 w-8 rounded-full object-cover"
+                src="/kivumu.jpg"
+                alt="ARASUBIZWA Honore"
+              />
             </div>
             <div className="ml-3">
               <p className="text-sm font-medium text-gray-900 dark:text-white">

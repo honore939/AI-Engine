@@ -69,7 +69,7 @@ const Dashboard = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Dashboard</h1>
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Ikibaho</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400">
           {format(new Date(), 'EEEE, MMMM d, yyyy')}
         </p>
@@ -80,7 +80,7 @@ const Dashboard = () => {
         <Card className="bg-blue-50 dark:bg-blue-900/20">
           <CardContent className="flex items-center justify-between p-6">
             <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Revenue</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Amafaranga yose yinjiye</p>
               <p className="text-3xl font-semibold text-blue-600 dark:text-blue-400">
                 ${dashboardStats.totalRevenue.toLocaleString()}
               </p>
@@ -94,7 +94,7 @@ const Dashboard = () => {
         <Card className="bg-red-50 dark:bg-red-900/20">
           <CardContent className="flex items-center justify-between p-6">
             <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Expenses</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Amafaranga yose yasohotse</p>
               <p className="text-3xl font-semibold text-red-600 dark:text-red-400">
                 ${dashboardStats.totalExpenses.toLocaleString()}
               </p>
@@ -108,7 +108,7 @@ const Dashboard = () => {
         <Card className="bg-green-50 dark:bg-green-900/20">
           <CardContent className="flex items-center justify-between p-6">
             <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Net Profit</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Inyungu</p>
               <p className="text-3xl font-semibold text-green-600 dark:text-green-400">
                 ${dashboardStats.netProfit.toLocaleString()}
               </p>
@@ -122,7 +122,7 @@ const Dashboard = () => {
         <Card className="bg-amber-50 dark:bg-amber-900/20">
           <CardContent className="flex items-center justify-between p-6">
             <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Products</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Ibicuruzwa byose</p>
               <p className="text-3xl font-semibold text-amber-600 dark:text-amber-400">
                 {dashboardStats.totalProducts}
               </p>
@@ -138,7 +138,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Revenue vs Expenses</CardTitle>
+            <CardTitle>Amafaranga yinjiye vs yasohotse</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-80">
@@ -149,7 +149,7 @@ const Dashboard = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Profit Trend</CardTitle>
+            <CardTitle>Inyungu mu gihe</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-80">
@@ -162,7 +162,7 @@ const Dashboard = () => {
       {/* Recent Activity */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Transactions</CardTitle>
+          <CardTitle>Ibikorwa bya vuba</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
