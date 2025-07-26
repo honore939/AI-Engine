@@ -21,7 +21,7 @@ const Layout = () => {
         
         <footer className="border-t border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
           <div className="text-center text-sm text-gray-500 dark:text-gray-400">
-            &copy; {new Date().getFullYear()} TradeFlow. All rights reserved.
+            &copy; {new Date().getFullYear()} Sisitemu y'Ubucuruzi. Uburenganzira bwose burabitswe.
           </div>
         </footer>
       </div>

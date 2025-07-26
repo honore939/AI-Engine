@@ -30,7 +30,7 @@ function App() {
         <div className="text-center">
           <div className="mb-4 h-16 w-16 animate-pulse rounded-full bg-blue-600"></div>
           <h1 className="text-xl font-semibold text-gray-800 dark:text-white">
-            Loading TradeFlow...
+            Gufungura Sisitemu y'Ubucuruzi...
           </h1>
         </div>
       </div>

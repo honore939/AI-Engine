@@ -7,14 +7,14 @@ import toast from 'react-hot-toast';
 const Profile = () => {
   const [activeTab, setActiveTab] = useState('profile');
   const [profileData, setProfileData] = useState({
-    firstName: 'John',
-    lastName: 'Trader',
-    email: 'john.trader@tradeflow.com',
-    phone: '+1 (555) 123-4567',
-    businessName: 'TradeFlow Business',
-    businessType: 'Retail',
-    address: '123 Business St, City, State 12345',
-    taxId: 'TX123456789'
+    firstName: 'ARASUBIZWA',
+    lastName: 'Honore',
+    email: 'honore@tradeflow.rw',
+    phone: '+250790251138',
+    businessName: 'Sisitemu y\'Ubucuruzi',
+    businessType: 'Ubucuruzi',
+    address: 'Kigali, Rwanda',
+    taxId: 'RW123456789'
   });
 
   const [passwordData, setPasswordData] = useState({
@@ -44,7 +44,7 @@ const Profile = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Profile Settings</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Igenamiterere ry'umwirondoro</h1>
 
       {/* Tab Navigation */}
       <div className="border-b border-gray-200 dark:border-gray-700">
@@ -57,7 +57,7 @@ const Profile = () => {
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
             }`}
           >
-            Profile Information
+            Amakuru y'umwirondoro
           </button>
           <button
             onClick={() => setActiveTab('business')}
@@ -67,7 +67,7 @@ const Profile = () => {
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
             }`}
           >
-            Business Details
+            Amakuru y'ubucuruzi
           </button>
           <button
             onClick={() => setActiveTab('security')}
@@ -77,7 +77,7 @@ const Profile = () => {
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
             }`}
           >
-            Security
+            Umutekano
           </button>
         </nav>
       </div>
@@ -89,8 +89,8 @@ const Profile = () => {
             <div className="text-center">
               <div className="relative mx-auto h-32 w-32">
                 <img
-                  src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=150"
-                  alt="Profile"
+                  src="/kivumu.jpg"
+                  alt="ARASUBIZWA Honore"
                   className="h-full w-full rounded-full object-cover"
                 />
                 <button className="absolute bottom-0 right-0 rounded-full bg-blue-600 p-2 text-white hover:bg-blue-700">
@@ -111,7 +111,7 @@ const Profile = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="h-5 w-5 text-blue-600" />
-                  Personal Information
+                  Amakuru y'umuntu
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -119,7 +119,7 @@ const Profile = () => {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        First Name
+                        Izina rya mbere
                       </label>
                       <input 
                         type="text" 
@@ -130,7 +130,7 @@ const Profile = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Last Name
+                        Izina rya nyuma
                       </label>
                       <input 
                         type="text" 
@@ -143,7 +143,7 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Email Address
+                      Aderesi ya email
                     </label>
                     <input 
                       type="email" 
@@ -155,7 +155,7 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Phone Number
+                      Nimero ya telefoni
                     </label>
                     <input 
                       type="tel" 
@@ -165,7 +165,7 @@ const Profile = () => {
                     />
                   </div>
                   
-                  <Button type="submit" variant="primary">Save Changes</Button>
+                  <Button type="submit" variant="primary">Bika impinduka</Button>
                 </form>
               </CardContent>
             </Card>
