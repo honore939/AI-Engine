@@ -241,15 +241,15 @@ const Reports = () => {
       {/* Report Templates */}
       <Card>
         <CardHeader>
-          <CardTitle>Report Templates</CardTitle>
+          <CardTitle>Inyandikorugero za raporo</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { name: 'Sales Summary', description: 'Monthly sales performance overview' },
-              { name: 'Expense Analysis', description: 'Detailed breakdown of all expenses' },
-              { name: 'Profit & Loss', description: 'Comprehensive P&L statement' },
-              { name: 'Cash Flow', description: 'Cash inflow and outflow analysis' },
+              { name: 'Incamake y\'igurisha', description: 'Incamake y\'imikorere y\'igurisha buri kwezi' },
+              { name: 'Isesengura ry\'amafaranga yasohotse', description: 'Ibisobanuro birambuye by\'amafaranga yasohotse yose' },
+              { name: 'Inyungu n\'igihombo', description: 'Raporo yuzuye y\'inyungu n\'igihombo' },
+              { name: 'Imigendekere y\'amafaranga', description: 'Isesengura ry\'amafaranga yinjira n\'asohoka' },
             ].map((template, index) => (
               <div 
                 key={index}
@@ -258,7 +258,7 @@ const Reports = () => {
                 <h4 className="font-medium text-gray-900 dark:text-white mb-2">{template.name}</h4>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{template.description}</p>
                 <Button variant="ghost" size="sm" className="w-full">
-                  Generate Report
+                  Kora raporo
                 </Button>
               </div>
             ))}

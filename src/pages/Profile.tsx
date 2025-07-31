@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Camera, Key, Mail, Phone, User, Building, MapPin } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import { businessTypes, currencies } from '../data/mockData';
 import toast from 'react-hot-toast';
 
 const Profile = () => {
@@ -11,8 +12,9 @@ const Profile = () => {
     lastName: 'Honore',
     email: 'honore@tradeflow.rw',
     phone: '+250790251138',
-    businessName: 'Sisitemu y\'Ubucuruzi',
+    businessName: 'Ubucuruzi bwa ARASUBIZWA',
     businessType: 'Ubucuruzi',
+    currency: 'RWF',
     address: 'Kigali, Rwanda',
     taxId: 'RW123456789'
   });
@@ -183,7 +185,7 @@ const Profile = () => {
                 <form onSubmit={handleProfileUpdate} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Business Name
+                      Izina ry'ubucuruzi
                     </label>
                     <input 
                       type="text" 
@@ -195,24 +197,39 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Business Type
+                      Ubwoko bw'ubucuruzi
                     </label>
                     <select 
                       className="select mt-1"
                       value={profileData.businessType}
                       onChange={(e) => setProfileData({...profileData, businessType: e.target.value})}
                     >
-                      <option value="Retail">Retail</option>
-                      <option value="Wholesale">Wholesale</option>
-                      <option value="Manufacturing">Manufacturing</option>
-                      <option value="Service">Service</option>
-                      <option value="Other">Other</option>
+                      {businessTypes.map(type => (
+                        <option key={type} value={type}>{type}</option>
+                      ))}
                     </select>
                   </div>
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Business Address
+                      Ifaranga rikoreshwa
+                    </label>
+                    <select 
+                      className="select mt-1"
+                      value={profileData.currency}
+                      onChange={(e) => setProfileData({...profileData, currency: e.target.value})}
+                    >
+                      {currencies.map(currency => (
+                        <option key={currency.code} value={currency.code}>
+                          {currency.name} ({currency.symbol})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Aho ubucuruzi buherereye
                     </label>
                     <input 
                       type="text" 
@@ -224,7 +241,7 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Tax ID / EIN
+                      Nomero y'umusanzu
                     </label>
                     <input 
                       type="text" 
@@ -234,7 +251,7 @@ const Profile = () => {
                     />
                   </div>
                   
-                  <Button type="submit" variant="primary">Update Business Info</Button>
+                  <Button type="submit" variant="primary">Koresha amakuru y'ubucuruzi</Button>
                 </form>
               </CardContent>
             </Card>
@@ -245,14 +262,14 @@ const Profile = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Key className="h-5 w-5 text-blue-600" />
-                  Change Password
+                  Guhindura ijambo ry'ibanga
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handlePasswordChange} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Current Password
+                      Ijambo ry'ibanga rihari
                     </label>
                     <input 
                       type="password" 
@@ -264,7 +281,7 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      New Password
+                      Ijambo ry'ibanga rishya
                     </label>
                     <input 
                       type="password" 
@@ -276,7 +293,7 @@ const Profile = () => {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Confirm New Password
+                      Emeza ijambo ry'ibanga rishya
                     </label>
                     <input 
                       type="password" 
@@ -286,7 +303,7 @@ const Profile = () => {
                     />
                   </div>
                   
-                  <Button type="submit" variant="primary">Change Password</Button>
+                  <Button type="submit" variant="primary">Hindura ijambo ry'ibanga</Button>
                 </form>
               </CardContent>
             </Card>
@@ -295,15 +312,15 @@ const Profile = () => {
           {/* Notification Settings */}
           <Card>
             <CardHeader>
-              <CardTitle>Notification Preferences</CardTitle>
+              <CardTitle>Igenamiterere ry'amakuru</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Email Notifications</p>
+                    <p className="font-medium">Amakuru kuri email</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Receive email updates about your business
+                      Kwakira amakuru kuri email ku bijyanye n'ubucuruzi bwawe
                     </p>
                   </div>
                   <label className="relative inline-flex cursor-pointer items-center">
@@ -314,9 +331,9 @@ const Profile = () => {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Low Stock Alerts</p>
+                    <p className="font-medium">Amakuru y'ibicuruzwa bigiye kurangira</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Get notified when products are running low
+                      Kwakira amakuru iyo ibicuruzwa bigiye kurangira
                     </p>
                   </div>
                   <label className="relative inline-flex cursor-pointer items-center">
@@ -327,9 +344,9 @@ const Profile = () => {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Monthly Reports</p>
+                    <p className="font-medium">Raporo za buri kwezi</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Receive monthly business performance reports
+                      Kwakira raporo za buri kwezi z'imikorere y'ubucuruzi
                     </p>
                   </div>
                   <label className="relative inline-flex cursor-pointer items-center">

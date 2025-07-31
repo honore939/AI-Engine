@@ -178,12 +178,12 @@ const Transactions = () => {
       {showAddForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
-            <h2 className="mb-4 text-xl font-semibold">Add New Transaction</h2>
+            <h2 className="mb-4 text-xl font-semibold">Ongeraho igikorwa gishya</h2>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Transaction Type
+                  Ubwoko bw'igikorwa
                 </label>
                 <select
                   className="select mt-1"
@@ -191,14 +191,14 @@ const Transactions = () => {
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                   required
                 >
-                  <option value="sale">Sale</option>
-                  <option value="purchase">Purchase</option>
+                  <option value="igurisha">Igurisha</option>
+                  <option value="kugura">Kugura</option>
                 </select>
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Product
+                  Icyicuruzwa
                 </label>
                 <select
                   className="select mt-1"
@@ -206,10 +206,10 @@ const Transactions = () => {
                   onChange={(e) => setFormData({ ...formData, productId: e.target.value })}
                   required
                 >
-                  <option value="">Select Product</option>
+                  <option value="">Hitamo icyicuruzwa</option>
                   {products.map(product => (
                     <option key={product.id} value={product.id}>
-                      {product.name} - ${product.sellPrice}
+                      {product.name} - {product.sellPrice} RWF
                     </option>
                   ))}
                 </select>
@@ -217,7 +217,7 @@ const Transactions = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Quantity
+                  Umubare
                 </label>
                 <input
                   type="number"
@@ -230,7 +230,7 @@ const Transactions = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Unit Price
+                  Igiciro cya kimwe
                 </label>
                 <input
                   type="number"
@@ -242,10 +242,10 @@ const Transactions = () => {
                 />
               </div>
               
-              {formData.type === 'sale' ? (
+              {formData.type === 'igurisha' ? (
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Customer Name
+                    Izina ry'umukiriya
                   </label>
                   <input
                     type="text"
@@ -258,7 +258,7 @@ const Transactions = () => {
               ) : (
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Supplier Name
+                    Izina ry'uwatanga
                   </label>
                   <input
                     type="text"
@@ -276,10 +276,10 @@ const Transactions = () => {
                   variant="ghost"
                   onClick={() => setShowAddForm(false)}
                 >
-                  Cancel
+                  Hagarika
                 </Button>
                 <Button type="submit">
-                  Add Transaction
+                  Ongeraho igikorwa
                 </Button>
               </div>
             </form>

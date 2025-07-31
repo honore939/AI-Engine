@@ -88,13 +88,13 @@ const Expenses = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Expenses</h1>
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Amafaranga yasohotse</h1>
         <Button 
           onClick={() => setShowAddForm(true)}
           className="mt-4 sm:mt-0"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Add Expense
+          Ongeraho amafaranga yasohotse
         </Button>
       </div>
 
@@ -206,13 +206,13 @@ const Expenses = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
             <h2 className="mb-4 text-xl font-semibold">
-              {editingExpense ? 'Edit Expense' : 'Add New Expense'}
+              {editingExpense ? 'Hindura amafaranga yasohotse' : 'Ongeraho amafaranga yasohotse'}
             </h2>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Category
+                  Icyiciro
                 </label>
                 <select
                   className="select mt-1"
@@ -220,7 +220,7 @@ const Expenses = () => {
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   required
                 >
-                  <option value="">Select Category</option>
+                  <option value="">Hitamo icyiciro</option>
                   {categories.map(category => (
                     <option key={category} value={category}>{category}</option>
                   ))}
@@ -229,7 +229,7 @@ const Expenses = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Description
+                  Ibisobanuro
                 </label>
                 <input
                   type="text"
@@ -242,7 +242,7 @@ const Expenses = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Amount
+                  Amafaranga
                 </label>
                 <input
                   type="number"
@@ -256,7 +256,7 @@ const Expenses = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Date
+                  Itariki
                 </label>
                 <input
                   type="date"
@@ -269,7 +269,7 @@ const Expenses = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Payment Method
+                  Uburyo bwo kwishyura
                 </label>
                 <select
                   className="select mt-1"
@@ -299,10 +299,10 @@ const Expenses = () => {
                     });
                   }}
                 >
-                  Cancel
+                  Hagarika
                 </Button>
                 <Button type="submit">
-                  {editingExpense ? 'Update Expense' : 'Add Expense'}
+                  {editingExpense ? 'Koresha amafaranga yasohotse' : 'Ongeraho amafaranga yasohotse'}
                 </Button>
               </div>
             </form>

@@ -98,13 +98,13 @@ const Products = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Products</h1>
+        <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Ibicuruzwa</h1>
         <Button 
           onClick={() => setShowAddForm(true)}
           className="mt-4 sm:mt-0"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Add Product
+          Ongeraho icyicuruzwa
         </Button>
       </div>
 
@@ -113,7 +113,7 @@ const Products = () => {
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
         <input
           type="text"
-          placeholder="Search products..."
+          placeholder="Shakisha ibicuruzwa..."
           className="input pl-10"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -148,22 +148,22 @@ const Products = () => {
             <CardContent>
               <div className="space-y-2">
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">SKU:</span> {product.sku}
+                  <span className="font-medium">Kode:</span> {product.sku}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">Category:</span> {product.category}
+                  <span className="font-medium">Icyiciro:</span> {product.category}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">Buy Price:</span> ${product.buyPrice}
+                  <span className="font-medium">Igiciro cyo kugura:</span> {product.buyPrice} RWF
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">Sell Price:</span> ${product.sellPrice}
+                  <span className="font-medium">Igiciro cyo kugurisha:</span> {product.sellPrice} RWF
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">Quantity:</span> {product.quantity}
+                  <span className="font-medium">Umubare:</span> {product.quantity}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  <span className="font-medium">Profit Margin:</span> ${product.sellPrice - product.buyPrice}
+                  <span className="font-medium">Inyungu:</span> {product.sellPrice - product.buyPrice} RWF
                 </p>
               </div>
             </CardContent>
@@ -176,14 +176,14 @@ const Products = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
             <h2 className="mb-4 text-xl font-semibold">
-              {editingProduct ? 'Edit Product' : 'Add New Product'}
+              {editingProduct ? 'Hindura icyicuruzwa' : 'Ongeraho icyicuruzwa gishya'}
             </h2>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Product Name
+                    Izina ry'icyicuruzwa
                   </label>
                   <input
                     type="text"
@@ -196,7 +196,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Category
+                    Icyiciro
                   </label>
                   <input
                     type="text"
@@ -209,7 +209,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    SKU
+                    Kode
                   </label>
                   <input
                     type="text"
@@ -222,7 +222,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Supplier
+                    Uwatanga
                   </label>
                   <input
                     type="text"
@@ -235,7 +235,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Buy Price
+                    Igiciro cyo kugura
                   </label>
                   <input
                     type="number"
@@ -249,7 +249,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Sell Price
+                    Igiciro cyo kugurisha
                   </label>
                   <input
                     type="number"
@@ -263,7 +263,7 @@ const Products = () => {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Quantity
+                    Umubare
                   </label>
                   <input
                     type="number"
@@ -277,7 +277,7 @@ const Products = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Description
+                  Ibisobanuro
                 </label>
                 <textarea
                   className="input mt-1"
@@ -306,10 +306,10 @@ const Products = () => {
                     });
                   }}
                 >
-                  Cancel
+                  Hagarika
                 </Button>
                 <Button type="submit">
-                  {editingProduct ? 'Update Product' : 'Add Product'}
+                  {editingProduct ? 'Koresha icyicuruzwa' : 'Ongeraho icyicuruzwa'}
                 </Button>
               </div>
             </form>

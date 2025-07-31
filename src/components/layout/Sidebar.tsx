@@ -54,7 +54,7 @@ const Sidebar = ({ open, setOpen }: SidebarProps) => {
             <Link to="/" className="flex items-center">
               <DollarSign className="h-8 w-8 text-blue-600" />
               <span className="ml-2 text-xl font-bold text-gray-900 dark:text-white">
-                TradeFlow
+                Sisitemu y'Ubucuruzi
               </span>
             </Link>
             <button
@@ -108,10 +108,10 @@ const Sidebar = ({ open, setOpen }: SidebarProps) => {
             </div>
             <div className="ml-3">
               <p className="text-sm font-medium text-gray-900 dark:text-white">
-                Trader User
+                ARASUBIZWA Honore
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                trader@tradeflow.com
+                honore@tradeflow.rw
               </p>
             </div>
           </div>

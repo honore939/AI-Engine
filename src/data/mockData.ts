@@ -3,20 +3,20 @@ export const products = [
   {
     id: '1',
     name: 'Telefoni ya Apple iPhone 15',
-    category: 'Ibikoresho bya elegitoronike',
+    category: 'Ibikoresho bya tekinoroji',
     sku: 'IP15-001',
     buyPrice: 800,
     sellPrice: 1200,
     quantity: 25,
-    description: 'Telefoni igezweho ya iPhone ifite ibintu byinshi',
+    description: 'Telefoni nziza ya iPhone ifite ibintu byinshi',
     supplier: 'Apple Inc.',
     dateAdded: '2024-01-15',
-    status: 'Irakora'
+    status: 'Irahari'
   },
   {
     id: '2',
     name: 'Telefoni ya Samsung Galaxy S24',
-    category: 'Ibikoresho bya elegitoronike',
+    category: 'Ibikoresho bya tekinoroji',
     sku: 'SG24-002',
     buyPrice: 700,
     sellPrice: 1100,
@@ -24,7 +24,7 @@ export const products = [
     description: 'Telefoni nziza ya Android',
     supplier: 'Samsung Electronics',
     dateAdded: '2024-01-20',
-    status: 'Irakora'
+    status: 'Irahari'
   },
   {
     id: '3',
@@ -37,7 +37,7 @@ export const products = [
     description: 'Mudasobwa yoroshye ifite chip ya M3',
     supplier: 'Apple Inc.',
     dateAdded: '2024-02-01',
-    status: 'Irakora'
+    status: 'Irahari'
   }
 ];
 
@@ -45,7 +45,7 @@ export const products = [
 export const transactions = [
   {
     id: '1',
-    type: 'kugurisha',
+    type: 'igurisha',
     productId: '1',
     productName: 'Telefoni ya Apple iPhone 15',
     quantity: 2,
@@ -69,7 +69,7 @@ export const transactions = [
   },
   {
     id: '3',
-    type: 'kugurisha',
+    type: 'igurisha',
     productId: '3',
     productName: 'Mudasobwa MacBook Air M3',
     quantity: 1,
@@ -121,6 +121,30 @@ export const expenses = [
   }
 ];
 
+// Business types
+export const businessTypes = [
+  'Ubucuruzi',
+  'Serivisi',
+  'Ubuhinzi',
+  'Inganda',
+  'Ubwubatsi',
+  'Ibiryo',
+  'Ubuvuzi',
+  'Uburezi',
+  'Ikoranabuhanga',
+  'Ubundi'
+];
+
+// Currencies
+export const currencies = [
+  { code: 'RWF', name: 'Amafaranga y\'u Rwanda', symbol: 'RWF' },
+  { code: 'USD', name: 'Amadolari y\'Amerika', symbol: '$' },
+  { code: 'EUR', name: 'Amayero', symbol: '€' },
+  { code: 'KES', name: 'Amafaranga ya Kenya', symbol: 'KSh' },
+  { code: 'UGX', name: 'Amafaranga ya Uganda', symbol: 'UGX' },
+  { code: 'TZS', name: 'Amafaranga ya Tanzania', symbol: 'TSh' }
+];
+
 // Dashboard statistics
 export const dashboardStats = {
   totalRevenue: 45600,
@@ -132,8 +156,8 @@ export const dashboardStats = {
   recentTransactions: [
     {
       id: 1,
-      type: 'kugurisha',
-      description: 'Kugurisha iPhone 15 kuri ARASUBIZWA Honore',
+      type: 'igurisha',
+      description: 'Igurisha iPhone 15 kuri ARASUBIZWA Honore',
       amount: 1200,
       timestamp: '2024-02-10T14:32:00'
     },
@@ -146,8 +170,8 @@ export const dashboardStats = {
     },
     {
       id: 3,
-      type: 'kugurisha',
-      description: 'Kugurisha MacBook Air kuri UWIMANA Marie',
+      type: 'igurisha',
+      description: 'Igurisha MacBook Air kuri UWIMANA Marie',
       amount: 1500,
       timestamp: '2024-02-09T16:45:00'
     }
