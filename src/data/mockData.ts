@@ -2,41 +2,41 @@
 export const products = [
   {
     id: '1',
-    name: 'Telefoni ya Apple iPhone 15',
-    category: 'Ibikoresho bya tekinoroji',
+    name: 'Telefoni ya iPhone 15',
+    category: 'Tekinoroji',
     sku: 'IP15-001',
     buyPrice: 800,
     sellPrice: 1200,
     quantity: 25,
-    description: 'Telefoni nziza ya iPhone ifite ibintu byinshi',
+    description: 'Telefoni nziza ya iPhone ifite tekinoroji igezweho',
     supplier: 'Apple Inc.',
-    dateAdded: '2024-01-15',
+    dateAdded: '15/01/2024',
     status: 'Irahari'
   },
   {
     id: '2',
-    name: 'Telefoni ya Samsung Galaxy S24',
-    category: 'Ibikoresho bya tekinoroji',
+    name: 'Telefoni ya Galaxy S24',
+    category: 'Tekinoroji',
     sku: 'SG24-002',
     buyPrice: 700,
     sellPrice: 1100,
     quantity: 18,
-    description: 'Telefoni nziza ya Android',
+    description: 'Telefoni nziza ikoresha Android',
     supplier: 'Samsung Electronics',
-    dateAdded: '2024-01-20',
+    dateAdded: '20/01/2024',
     status: 'Irahari'
   },
   {
     id: '3',
-    name: 'Mudasobwa MacBook Air M3',
+    name: 'Mudasobwa MacBook Air',
     category: 'Mudasobwa',
     sku: 'MBA-003',
     buyPrice: 1000,
     sellPrice: 1500,
     quantity: 12,
-    description: 'Mudasobwa yoroshye ifite chip ya M3',
+    description: 'Mudasobwa yoroshye kandi ikora neza',
     supplier: 'Apple Inc.',
-    dateAdded: '2024-02-01',
+    dateAdded: '01/02/2024',
     status: 'Irahari'
   }
 ];
@@ -47,36 +47,36 @@ export const transactions = [
     id: '1',
     type: 'igurisha',
     productId: '1',
-    productName: 'Telefoni ya Apple iPhone 15',
+    productName: 'Telefoni ya iPhone 15',
     quantity: 2,
     unitPrice: 1200,
     totalAmount: 2400,
     customerName: 'ARASUBIZWA Honore',
-    date: '2024-01-25',
+    date: '25/01/2024',
     status: 'Byarangiye'
   },
   {
     id: '2',
     type: 'kugura',
     productId: '2',
-    productName: 'Telefoni ya Samsung Galaxy S24',
+    productName: 'Telefoni ya Galaxy S24',
     quantity: 10,
     unitPrice: 700,
     totalAmount: 7000,
     supplierName: 'Samsung Electronics',
-    date: '2024-01-22',
+    date: '22/01/2024',
     status: 'Byarangiye'
   },
   {
     id: '3',
     type: 'igurisha',
     productId: '3',
-    productName: 'Mudasobwa MacBook Air M3',
+    productName: 'Mudasobwa MacBook Air',
     quantity: 1,
     unitPrice: 1500,
     totalAmount: 1500,
     customerName: 'UWIMANA Marie',
-    date: '2024-02-05',
+    date: '05/02/2024',
     status: 'Byarangiye'
   }
 ];
@@ -85,37 +85,37 @@ export const transactions = [
 export const expenses = [
   {
     id: '1',
-    category: 'Ubukode',
-    description: 'Ubukode bw\'ibiro mu kwezi kwa mbere',
+    category: 'Kode',
+    description: 'Kode y\'ibiro mu kwezi kwa mbere',
     amount: 2000,
-    date: '2024-01-01',
-    paymentMethod: 'Kohereza mu banki',
+    date: '01/01/2024',
+    paymentMethod: 'Banki',
     status: 'Byishyuwe'
   },
   {
     id: '2',
     category: 'Amashanyarazi',
-    description: 'Fagitire y\'amashanyarazi',
+    description: 'Kwishyura amashanyarazi',
     amount: 150,
-    date: '2024-01-15',
-    paymentMethod: 'Ikarita y\'inguzanyo',
+    date: '15/01/2024',
+    paymentMethod: 'Ikarita',
     status: 'Byishyuwe'
   },
   {
     id: '3',
     category: 'Kwamamaza',
-    description: 'Kwamamaza ku mbuga nkoranyambaga',
+    description: 'Kwamamaza kuri social media',
     amount: 500,
-    date: '2024-01-20',
+    date: '20/01/2024',
     paymentMethod: 'PayPal',
     status: 'Byishyuwe'
   },
   {
     id: '4',
     category: 'Ibikoresho',
-    description: 'Ibikoresho by\'ibiro n\'impapuro',
+    description: 'Ibikoresho by\'ibiro',
     amount: 200,
-    date: '2024-02-01',
+    date: '01/02/2024',
     paymentMethod: 'Amafaranga',
     status: 'Byishyuwe'
   }
@@ -157,23 +157,23 @@ export const dashboardStats = {
     {
       id: 1,
       type: 'igurisha',
-      description: 'Igurisha iPhone 15 kuri ARASUBIZWA Honore',
+      description: 'Kugurisha iPhone 15',
       amount: 1200,
-      timestamp: '2024-02-10T14:32:00'
+      timestamp: '10/02/2024 14:32'
     },
     {
       id: 2,
       type: 'amafaranga_yasohotse',
-      description: 'Kugura ibikoresho by\'ibiro',
+      description: 'Kugura ibikoresho',
       amount: -200,
-      timestamp: '2024-02-10T11:15:00'
+      timestamp: '10/02/2024 11:15'
     },
     {
       id: 3,
       type: 'igurisha',
-      description: 'Igurisha MacBook Air kuri UWIMANA Marie',
+      description: 'Kugurisha MacBook Air',
       amount: 1500,
-      timestamp: '2024-02-09T16:45:00'
+      timestamp: '09/02/2024 16:45'
     }
   ]
 };

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import AuthPage from './components/auth/AuthPage';
 import Dashboard from './pages/Dashboard';
 import Products from './pages/Products';
 import Transactions from './pages/Transactions';
@@ -12,7 +14,8 @@ import Profile from './pages/Profile';
 import Layout from './components/layout/Layout';
 import { ThemeProvider } from './contexts/ThemeContext';
 
-function App() {
+const AppContent = () => {
+  const { byinjiye, birakora } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -24,11 +27,11 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (isLoading) {
+  if (isLoading || birakora) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white dark:bg-gray-900">
         <div className="text-center">
-          <div className="mb-4 h-16 w-16 animate-pulse rounded-full bg-blue-600"></div>
+          <div className="mb-4 h-16 w-16 animate-pulse rounded-full bg-blue-600 mx-auto"></div>
           <h1 className="text-xl font-semibold text-gray-800 dark:text-white">
             Gufungura Sisitemu y'Ubucuruzi...
           </h1>
@@ -37,21 +40,33 @@ function App() {
     );
   }
 
+  if (!byinjiye) {
+    return <AuthPage />;
+  }
+
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="products" element={<Products />} />
+        <Route path="transactions" element={<Transactions />} />
+        <Route path="expenses" element={<Expenses />} />
+        <Route path="income-statement" element={<IncomeStatement />} />
+        <Route path="profit-loss" element={<ProfitLoss />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="profile" element={<Profile />} />
+      </Route>
+    </Routes>
+  );
+};
+
+function App() {
   return (
     <ThemeProvider>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="products" element={<Products />} />
-          <Route path="transactions" element={<Transactions />} />
-          <Route path="expenses" element={<Expenses />} />
-          <Route path="income-statement" element={<IncomeStatement />} />
-          <Route path="profit-loss" element={<ProfitLoss />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="profile" element={<Profile />} />
-        </Route>
-      </Routes>
-      <Toaster position="top-right" />
+      <AuthProvider>
+        <AppContent />
+        <Toaster position="top-right" />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

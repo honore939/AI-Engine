@@ -4,6 +4,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        'xs': '475px',
+      },
       colors: {
         primary: {
           50: '#EFF6FF',
@@ -50,6 +53,12 @@ export default {
         'slide-in-right': 'slideInRight 0.3s ease-in-out',
         'slide-in-left': 'slideInLeft 0.3s ease-in-out',
         'slide-in-up': 'slideInUp 0.3s ease-in-out',
+      },
+      spacing: {
+        'safe-top': 'env(safe-area-inset-top)',
+        'safe-bottom': 'env(safe-area-inset-bottom)',
+        'safe-left': 'env(safe-area-inset-left)',
+        'safe-right': 'env(safe-area-inset-right)',
       },
     },
   },

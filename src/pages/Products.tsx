@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus, Edit, Trash2, Search } from 'lucide-react';
 import Button from '../components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { products as initialProducts } from '../data/mockData';
+import { productSchema, ProductFormData } from '../utils/validation';
 import toast from 'react-hot-toast';
 
 const Products = () => {
@@ -10,15 +13,15 @@ const Products = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    category: '',
-    sku: '',
-    buyPrice: '',
-    sellPrice: '',
-    quantity: '',
-    description: '',
-    supplier: ''
+  
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors }
+  } = useForm<ProductFormData>({
+    resolver: zodResolver(productSchema)
   });
 
   const filteredProducts = products.filter(product =>
@@ -27,71 +30,66 @@ const Products = () => {
     product.sku.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const onSubmit = (data: ProductFormData) => {
     if (editingProduct) {
       // Update existing product
       setProducts(products.map(p => 
         p.id === editingProduct.id 
           ? { 
               ...p, 
-              ...formData, 
-              buyPrice: Number(formData.buyPrice),
-              sellPrice: Number(formData.sellPrice),
-              quantity: Number(formData.quantity)
+              name: data.izina,
+              category: data.icyiciro,
+              sku: data.kode,
+              buyPrice: data.igiciroKugura,
+              sellPrice: data.igiciroKugurisha,
+              quantity: data.umubare,
+              description: data.ibisobanuro || '',
+              supplier: data.uwatanga
             }
           : p
       ));
-      toast.success('Product updated successfully!');
+      toast.success('Icyicuruzwa cyavuguruwe neza!');
       setEditingProduct(null);
     } else {
       // Add new product
       const newProduct = {
         id: (products.length + 1).toString(),
-        ...formData,
-        buyPrice: Number(formData.buyPrice),
-        sellPrice: Number(formData.sellPrice),
-        quantity: Number(formData.quantity),
+        name: data.izina,
+        category: data.icyiciro,
+        sku: data.kode,
+        buyPrice: data.igiciroKugura,
+        sellPrice: data.igiciroKugurisha,
+        quantity: data.umubare,
+        description: data.ibisobanuro || '',
+        supplier: data.uwatanga,
         dateAdded: new Date().toISOString().split('T')[0],
-        status: 'Active'
+        status: 'Irahari'
       };
       setProducts([...products, newProduct]);
-      toast.success('Product added successfully!');
+      toast.success('Icyicuruzwa cyongewe neza!');
     }
     
-    setFormData({
-      name: '',
-      category: '',
-      sku: '',
-      buyPrice: '',
-      sellPrice: '',
-      quantity: '',
-      description: '',
-      supplier: ''
-    });
+    reset();
     setShowAddForm(false);
   };
 
   const handleEdit = (product: any) => {
     setEditingProduct(product);
-    setFormData({
-      name: product.name,
-      category: product.category,
-      sku: product.sku,
-      buyPrice: product.buyPrice.toString(),
-      sellPrice: product.sellPrice.toString(),
-      quantity: product.quantity.toString(),
-      description: product.description,
-      supplier: product.supplier
-    });
+    setValue('izina', product.name);
+    setValue('icyiciro', product.category);
+    setValue('kode', product.sku);
+    setValue('igiciroKugura', product.buyPrice);
+    setValue('igiciroKugurisha', product.sellPrice);
+    setValue('umubare', product.quantity);
+    setValue('ibisobanuro', product.description);
+    setValue('uwatanga', product.supplier);
     setShowAddForm(true);
   };
 
   const handleDelete = (id: string) => {
-    if (confirm('Are you sure you want to delete this product?')) {
+    if (confirm('Uremeza ko ushaka gusiba iki cyicuruzwa?')) {
       setProducts(products.filter(p => p.id !== id));
-      toast.success('Product deleted successfully!');
+      toast.success('Icyicuruzwa cyasibwe neza!');
     }
   };
 
@@ -173,13 +171,13 @@ const Products = () => {
 
       {/* Add/Edit Product Modal */}
       {showAddForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-          <div className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-2 sm:p-4">
+          <div className="w-full max-w-lg sm:max-w-2xl rounded-lg bg-white p-4 sm:p-6 shadow-xl dark:bg-gray-800 max-h-[90vh] overflow-y-auto">
             <h2 className="mb-4 text-xl font-semibold">
               {editingProduct ? 'Hindura icyicuruzwa' : 'Ongeraho icyicuruzwa gishya'}
             </h2>
             
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 sm:space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -187,11 +185,13 @@ const Products = () => {
                   </label>
                   <input
                     type="text"
-                    className="input mt-1"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
+                    {...register('izina')}
+                    className={`input mt-1 ${errors.izina ? 'border-red-500' : ''}`}
+                    placeholder="Injiza izina ry'icyicuruzwa"
                   />
+                  {errors.izina && (
+                    <p className="mt-1 text-sm text-red-600">{errors.izina.message}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -200,11 +200,13 @@ const Products = () => {
                   </label>
                   <input
                     type="text"
-                    className="input mt-1"
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    required
+                    {...register('icyiciro')}
+                    className={`input mt-1 ${errors.icyiciro ? 'border-red-500' : ''}`}
+                    placeholder="Injiza icyiciro cy'icyicuruzwa"
                   />
+                  {errors.icyiciro && (
+                    <p className="mt-1 text-sm text-red-600">{errors.icyiciro.message}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -213,11 +215,13 @@ const Products = () => {
                   </label>
                   <input
                     type="text"
-                    className="input mt-1"
-                    value={formData.sku}
-                    onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
-                    required
+                    {...register('kode')}
+                    className={`input mt-1 ${errors.kode ? 'border-red-500' : ''}`}
+                    placeholder="Injiza kode y'icyicuruzwa"
                   />
+                  {errors.kode && (
+                    <p className="mt-1 text-sm text-red-600">{errors.kode.message}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -226,11 +230,13 @@ const Products = () => {
                   </label>
                   <input
                     type="text"
-                    className="input mt-1"
-                    value={formData.supplier}
-                    onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-                    required
+                    {...register('uwatanga')}
+                    className={`input mt-1 ${errors.uwatanga ? 'border-red-500' : ''}`}
+                    placeholder="Injiza izina ry'uwatanga"
                   />
+                  {errors.uwatanga && (
+                    <p className="mt-1 text-sm text-red-600">{errors.uwatanga.message}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -239,12 +245,13 @@ const Products = () => {
                   </label>
                   <input
                     type="number"
-                    step="0.01"
-                    className="input mt-1"
-                    value={formData.buyPrice}
-                    onChange={(e) => setFormData({ ...formData, buyPrice: e.target.value })}
-                    required
+                    {...register('igiciroKugura', { valueAsNumber: true })}
+                    className={`input mt-1 ${errors.igiciroKugura ? 'border-red-500' : ''}`}
+                    placeholder="0"
                   />
+                  {errors.igiciroKugura && (
+                    <p className="mt-1 text-sm text-red-600">{errors.igiciroKugura.message}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -253,62 +260,60 @@ const Products = () => {
                   </label>
                   <input
                     type="number"
-                    step="0.01"
-                    className="input mt-1"
-                    value={formData.sellPrice}
-                    onChange={(e) => setFormData({ ...formData, sellPrice: e.target.value })}
-                    required
+                    {...register('igiciroKugurisha', { valueAsNumber: true })}
+                    className={`input mt-1 ${errors.igiciroKugurisha ? 'border-red-500' : ''}`}
+                    placeholder="0"
                   />
+                  {errors.igiciroKugurisha && (
+                    <p className="mt-1 text-sm text-red-600">{errors.igiciroKugurisha.message}</p>
+                  )}
                 </div>
                 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     Umubare
                   </label>
                   <input
                     type="number"
-                    className="input mt-1"
-                    value={formData.quantity}
-                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                    required
+                    {...register('umubare', { valueAsNumber: true })}
+                    className={`input mt-1 ${errors.umubare ? 'border-red-500' : ''}`}
+                    placeholder="0"
                   />
+                  {errors.umubare && (
+                    <p className="mt-1 text-sm text-red-600">{errors.umubare.message}</p>
+                  )}
                 </div>
               </div>
               
-              <div>
+              <div className="sm:col-span-2">
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                   Ibisobanuro
                 </label>
                 <textarea
-                  className="input mt-1"
+                  {...register('ibisobanuro')}
+                  className={`input mt-1 ${errors.ibisobanuro ? 'border-red-500' : ''}`}
                   rows={3}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  placeholder="Andika ibisobanuro by'icyicuruzwa"
                 />
+                {errors.ibisobanuro && (
+                  <p className="mt-1 text-sm text-red-600">{errors.ibisobanuro.message}</p>
+                )}
               </div>
               
-              <div className="flex justify-end gap-3">
+              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
                 <Button
                   type="button"
                   variant="ghost"
+                  className="w-full sm:w-auto"
                   onClick={() => {
                     setShowAddForm(false);
                     setEditingProduct(null);
-                    setFormData({
-                      name: '',
-                      category: '',
-                      sku: '',
-                      buyPrice: '',
-                      sellPrice: '',
-                      quantity: '',
-                      description: '',
-                      supplier: ''
-                    });
+                    reset();
                   }}
                 >
                   Hagarika
                 </Button>
-                <Button type="submit">
+                <Button type="submit" className="w-full sm:w-auto">
                   {editingProduct ? 'Koresha icyicuruzwa' : 'Ongeraho icyicuruzwa'}
                 </Button>
               </div>

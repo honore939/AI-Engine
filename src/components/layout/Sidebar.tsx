@@ -12,6 +12,7 @@ import {
   DollarSign
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { useAuth } from '../../context/AuthContext';
 
 interface SidebarProps {
   open: boolean;
@@ -20,16 +21,17 @@ interface SidebarProps {
 
 const Sidebar = ({ open, setOpen }: SidebarProps) => {
   const location = useLocation();
+  const { user } = useAuth();
   
   const navigation = [
-    { name: 'Dashboard', href: '/', icon: Home },
-    { name: 'Products', href: '/products', icon: Package },
-    { name: 'Transactions', href: '/transactions', icon: CreditCard },
-    { name: 'Expenses', href: '/expenses', icon: Receipt },
-    { name: 'Income Statement', href: '/income-statement', icon: FileText },
-    { name: 'Profit & Loss', href: '/profit-loss', icon: TrendingUp },
-    { name: 'Reports', href: '/reports', icon: BarChart3 },
-    { name: 'Profile', href: '/profile', icon: User },
+    { name: 'Ikibaho', href: '/', icon: Home },
+    { name: 'Ibicuruzwa', href: '/products', icon: Package },
+    { name: 'Ibikorwa', href: '/transactions', icon: CreditCard },
+    { name: 'Amafaranga yasohotse', href: '/expenses', icon: Receipt },
+    { name: 'Incamake y\'amafaranga', href: '/income-statement', icon: FileText },
+    { name: 'Inyungu n\'igihombo', href: '/profit-loss', icon: TrendingUp },
+    { name: 'Raporo', href: '/reports', icon: BarChart3 },
+    { name: 'Umwirondoro', href: '/profile', icon: User },
   ];
 
   return (
@@ -108,10 +110,10 @@ const Sidebar = ({ open, setOpen }: SidebarProps) => {
             </div>
             <div className="ml-3">
               <p className="text-sm font-medium text-gray-900 dark:text-white">
-                ARASUBIZWA Honore
+                {user?.amazina || 'Umukoresha'}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                honore@tradeflow.rw
+                {user?.email || ''}
               </p>
             </div>
           </div>

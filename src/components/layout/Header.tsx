@@ -1,7 +1,8 @@
 import { Bell, LogOut, Search, Settings, Sun, Moon } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -10,6 +11,7 @@ interface HeaderProps {
 const Header = ({ onMenuClick }: HeaderProps) => {
   const [searchValue, setSearchValue] = useState('');
   const { theme, toggleTheme } = useTheme();
+  const { user, gusohoka } = useAuth();
   const navigate = useNavigate();
   
   return (
@@ -86,27 +88,24 @@ const Header = ({ onMenuClick }: HeaderProps) => {
           
           <div className="relative ml-3">
             <div className="flex items-center">
-              <button 
+              <Link
+                to="/profile"
                 className="flex rounded-full bg-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-gray-700"
-                onClick={() => navigate('/profile')}
                 aria-label="User menu"
               >
                 <span className="sr-only">Open user menu</span>
                 <img
                   className="h-8 w-8 rounded-full object-cover"
                   src="/kivumu.jpg"
-                  alt="ARASUBIZWA Honore"
+                  alt={user?.amazina || 'User'}
                 />
-              </button>
+              </Link>
             </div>
           </div>
 
           <button 
             className="btn-ghost btn rounded-full p-2 text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20" 
-            onClick={() => {
-              // Add logout logic here
-              navigate('/login');
-            }}
+            onClick={gusohoka}
             aria-label="Log out"
           >
             <LogOut className="h-5 w-5" />
