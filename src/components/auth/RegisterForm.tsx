@@ -1,10 +1,11 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, UserPlus, Camera } from 'lucide-react';
 import { registerSchema, RegisterFormData } from '../../utils/validation';
 import { useAuth } from '../../context/AuthContext';
 import Button from '../ui/Button';
+import CameraCapture from './CameraCapture';
 
 interface RegisterFormProps {
   onSwitchToLogin: () => void;
@@ -14,6 +15,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
   const { guhangaKonti, birakora } = useAuth();
   const [showPassword, setShowPassword] = React.useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
+  const [showCamera, setShowCamera] = React.useState(false);
+  const [profilePhoto, setProfilePhoto] = React.useState<File | null>(null);
   
   const {
     register,
@@ -48,8 +51,19 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
     { code: 'TZS', name: 'Amafaranga ya Tanzania', symbol: 'TSh' }
   ];
 
+  const handleImageCapture = (file: File) => {
+    setProfilePhoto(file);
+  };
+
   const onSubmit = async (data: RegisterFormData) => {
-    await guhangaKonti(data);
+    const formData = new FormData();
+    Object.keys(data).forEach(key => {
+      formData.append(key, data[key as keyof RegisterFormData] as string);
+    });
+    if (profilePhoto) {
+      formData.append('ifoto', profilePhoto);
+    }
+    await guhangaKonti(formData);
   };
 
   return (
@@ -64,6 +78,33 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {/* Ifoto y'umukoresha */}
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-24 w-24 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
+            {profilePhoto ? (
+              <img
+                src={URL.createObjectURL(profilePhoto)}
+                alt="Ifoto yawe"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <Camera className="h-8 w-8 text-gray-400" />
+              </div>
+            )}
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowCamera(true)}
+            className="gap-2"
+          >
+            <Camera className="h-4 w-4" />
+            {profilePhoto ? 'Hindura ifoto' : 'Shyiramo ifoto yawe'}
+          </Button>
+        </div>
+
         {/* Amakuru y'ibanze */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -287,6 +328,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin }) => {
           </p>
         </div>
       </form>
+
+      {/* Camera Modal */}
+      {showCamera && (
+        <CameraCapture
+          onImageCapture={handleImageCapture}
+          onClose={() => setShowCamera(false)}
+        />
+      )}
     </div>
   );
 };

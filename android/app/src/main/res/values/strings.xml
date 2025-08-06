@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ubucuruzi TradeFlow</string>
+    <string name="title_activity_main">Ubucuruzi TradeFlow</string>
+    <string name="package_name">rw.tradeflow.ubucuruzi</string>
+    <string name="custom_url_scheme">rw.tradeflow.ubucuruzi</string>
+</resources>
