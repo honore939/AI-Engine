@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Camera, Upload, X, RotateCcw } from 'lucide-react';
+import { Camera, Upload, X, RotateCcw, Smartphone } from 'lucide-react';
+import { Camera as CapacitorCamera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Capacitor } from '@capacitor/core';
 import Button from '../ui/Button';
 
 interface CameraCaptureProps {
@@ -11,13 +13,15 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
   const [isCamera, setIsCamera] = useState(false);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Gufungura kamera
-  const startCamera = async () => {
+  // Gufungura kamera (Web)
+  const startWebCamera = async () => {
     try {
+      setIsLoading(true);
       const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: { 
           facingMode: 'user',
@@ -34,6 +38,30 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
     } catch (error) {
       console.error('Ikosa mu gufungura kamera:', error);
       alert('Ntibishoboka gufungura kamera. Emeza ko wemeye gukoresha kamera.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Gufungura kamera (Mobile - Capacitor)
+  const startMobileCamera = async () => {
+    try {
+      setIsLoading(true);
+      const image = await CapacitorCamera.getPhoto({
+        quality: 80,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Camera,
+      });
+
+      if (image.dataUrl) {
+        setCapturedImage(image.dataUrl);
+      }
+    } catch (error) {
+      console.error('Ikosa mu gufungura kamera ya mobile:', error);
+      alert('Ntibishoboka gufungura kamera. Emeza ko wemeye gukoresha kamera.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -46,8 +74,8 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
     setIsCamera(false);
   };
 
-  // Gufata ifoto
-  const capturePhoto = () => {
+  // Gufata ifoto (Web)
+  const captureWebPhoto = () => {
     if (videoRef.current && canvasRef.current) {
       const canvas = canvasRef.current;
       const video = videoRef.current;
@@ -82,24 +110,54 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
     }
   };
 
+  // Guhitamo ifoto ya mobile gallery
+  const selectFromGallery = async () => {
+    try {
+      setIsLoading(true);
+      const image = await CapacitorCamera.getPhoto({
+        quality: 80,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Photos,
+      });
+
+      if (image.dataUrl) {
+        setCapturedImage(image.dataUrl);
+      }
+    } catch (error) {
+      console.error('Ikosa mu guhitamo ifoto:', error);
+      alert('Ntibishoboka guhitamo ifoto. Ongera ugerageze.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // Kwemeza ifoto
   const confirmImage = () => {
-    if (capturedImage && canvasRef.current) {
-      canvasRef.current.toBlob((blob) => {
-        if (blob) {
+    if (capturedImage) {
+      // Convert data URL to File
+      fetch(capturedImage)
+        .then(res => res.blob())
+        .then(blob => {
           const file = new File([blob], 'ifoto-yanjye.jpg', { type: 'image/jpeg' });
           onImageCapture(file);
           onClose();
-        }
-      }, 'image/jpeg', 0.8);
+        });
     }
   };
 
   // Kongera gufata ifoto
   const retakePhoto = () => {
     setCapturedImage(null);
-    startCamera();
+    if (Capacitor.isNativePlatform()) {
+      // Mobile - show options again
+    } else {
+      // Web - restart camera
+      startWebCamera();
+    }
   };
+
+  const isMobile = Capacitor.isNativePlatform();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4">
@@ -116,7 +174,14 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
           </button>
         </div>
 
-        {!isCamera && !capturedImage && (
+        {isLoading && (
+          <div className="text-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="mt-2 text-gray-600 dark:text-gray-400">Gutegura kamera...</p>
+          </div>
+        )}
+
+        {!isCamera && !capturedImage && !isLoading && (
           <div className="space-y-4">
             <div className="text-center">
               <p className="text-gray-600 dark:text-gray-400 mb-4">
@@ -124,23 +189,47 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
               </p>
               
               <div className="space-y-3">
-                <Button
-                  onClick={startCamera}
-                  className="w-full gap-2"
-                  variant="primary"
-                >
-                  <Camera className="h-5 w-5" />
-                  Fata ifoto na kamera
-                </Button>
-                
-                <Button
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-full gap-2"
-                  variant="secondary"
-                >
-                  <Upload className="h-5 w-5" />
-                  Hitamo ifoto ku bwato
-                </Button>
+                {isMobile ? (
+                  <>
+                    <Button
+                      onClick={startMobileCamera}
+                      className="w-full gap-2"
+                      variant="primary"
+                    >
+                      <Camera className="h-5 w-5" />
+                      Fata ifoto na kamera
+                    </Button>
+                    
+                    <Button
+                      onClick={selectFromGallery}
+                      className="w-full gap-2"
+                      variant="secondary"
+                    >
+                      <Upload className="h-5 w-5" />
+                      Hitamo ifoto muri gallery
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      onClick={startWebCamera}
+                      className="w-full gap-2"
+                      variant="primary"
+                    >
+                      <Camera className="h-5 w-5" />
+                      Fata ifoto na kamera
+                    </Button>
+                    
+                    <Button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full gap-2"
+                      variant="secondary"
+                    >
+                      <Upload className="h-5 w-5" />
+                      Hitamo ifoto ku bwato
+                    </Button>
+                  </>
+                )}
               </div>
               
               <input
@@ -150,11 +239,20 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
                 onChange={handleFileSelect}
                 className="hidden"
               />
+
+              {isMobile && (
+                <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                  <div className="flex items-center justify-center gap-2 text-blue-600 dark:text-blue-400">
+                    <Smartphone className="h-4 w-4" />
+                    <span className="text-sm">Ikora neza kuri smartphone</span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
 
-        {isCamera && !capturedImage && (
+        {isCamera && !capturedImage && !isMobile && (
           <div className="space-y-4">
             <div className="relative">
               <video
@@ -175,7 +273,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
                 Hagarika
               </Button>
               <Button
-                onClick={capturePhoto}
+                onClick={captureWebPhoto}
                 variant="primary"
                 className="flex-1 gap-2"
               >
@@ -192,7 +290,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({ onImageCapture, onClose }
               <img
                 src={capturedImage}
                 alt="Ifoto yafashwe"
-                className="w-full rounded-lg"
+                className="w-full rounded-lg max-h-64 object-cover"
               />
             </div>
             

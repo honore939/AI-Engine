@@ -32,6 +32,8 @@ const createTables = async () => {
         ifaranga VARCHAR(10) DEFAULT 'RWF',
         aderesi TEXT,
         numero_yumusanzu VARCHAR(50),
+        telefoni VARCHAR(20),
+        ussd_kode VARCHAR(10) UNIQUE,
         byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         byavuguruwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
@@ -43,15 +45,18 @@ const createTables = async () => {
         id INT PRIMARY KEY AUTO_INCREMENT,
         amazina VARCHAR(255) NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
-        telefoni VARCHAR(20) NOT NULL,
+        telefoni VARCHAR(20) NOT NULL UNIQUE,
         ijambobanga VARCHAR(255) NOT NULL,
         urwego ENUM('umuyobozi', 'umukozi', 'umukoresha') NOT NULL,
         ifoto VARCHAR(500),
         ubucuruzi_id INT,
+        ussd_pin VARCHAR(6),
         byemejwe BOOLEAN DEFAULT FALSE,
         byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         byavuguruwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (ubucuruzi_id) REFERENCES ubucuruzi(id) ON DELETE SET NULL
+        FOREIGN KEY (ubucuruzi_id) REFERENCES ubucuruzi(id) ON DELETE SET NULL,
+        INDEX idx_telefoni (telefoni),
+        INDEX idx_ussd_pin (ussd_pin)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `);
 
@@ -61,7 +66,7 @@ const createTables = async () => {
         id INT PRIMARY KEY AUTO_INCREMENT,
         izina VARCHAR(255) NOT NULL,
         icyiciro VARCHAR(100) NOT NULL,
-        kode VARCHAR(50) UNIQUE NOT NULL,
+        kode VARCHAR(50) NOT NULL,
         igiciro_kugura DECIMAL(15,2) NOT NULL,
         igiciro_kugurisha DECIMAL(15,2) NOT NULL,
         umubare INT NOT NULL DEFAULT 0,
@@ -72,6 +77,7 @@ const createTables = async () => {
         byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         byavuguruwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         FOREIGN KEY (ubucuruzi_id) REFERENCES ubucuruzi(id) ON DELETE CASCADE,
+        UNIQUE KEY unique_kode_ubucuruzi (kode, ubucuruzi_id),
         INDEX idx_kode (kode),
         INDEX idx_icyiciro (icyiciro)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
@@ -90,6 +96,7 @@ const createTables = async () => {
         izina_uwatanga VARCHAR(255),
         itariki DATE NOT NULL,
         inyandiko TEXT,
+        uburyo_kwishyura ENUM('amafaranga', 'banki', 'mobile_money', 'ussd') DEFAULT 'amafaranga',
         umukoresha_id INT NOT NULL,
         ubucuruzi_id INT NOT NULL,
         byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -150,7 +157,23 @@ const createTables = async () => {
         ubucuruzi_id INT NOT NULL,
         byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         byavuguruwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (ubucuruzi_id) REFERENCES ubucuruzi(id) ON DELETE CASCADE
+        FOREIGN KEY (ubucuruzi_id) REFERENCES ubucuruzi(id) ON DELETE CASCADE,
+        INDEX idx_telefoni (telefoni)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
+    // Imbonerahamwe ya USSD sessions
+    await connection.execute(`
+      CREATE TABLE IF NOT EXISTS ussd_sessions (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        session_id VARCHAR(255) UNIQUE NOT NULL,
+        telefoni VARCHAR(20) NOT NULL,
+        icyiciro VARCHAR(50) NOT NULL,
+        amakuru JSON,
+        byaremwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        byavuguruwe TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_session_id (session_id),
+        INDEX idx_telefoni (telefoni)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `);
 

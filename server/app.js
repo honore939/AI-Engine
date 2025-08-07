@@ -33,7 +33,15 @@ const limiter = rateLimit({
     ubutumwa: 'Wakoze ibisabwa byinshi. Tegereza gato hanyuma ugerageze.'
   }
 });
-app.use(limiter);
+app.use('/api', limiter);
+
+// USSD rate limiting (more permissive)
+const ussdLimiter = rateLimit({
+  windowMs: 1 * 60 * 1000, // 1 minute
+  max: 20, // 20 requests per minute for USSD
+  message: 'END Wakoze ibisabwa byinshi. Tegereza gato hanyuma ugerageze.'
+});
+app.use('/ussd', ussdLimiter);
 
 // Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
@@ -48,17 +56,31 @@ const { createTables } = require('./config/database');
 // Routes
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
+const ussdRoutes = require('./routes/ussd');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/ibicuruzwa', productRoutes);
+app.use('/ussd', ussdRoutes);
 
 // Health check endpoint
 app.get('/api/ubuzima', (req, res) => {
   res.json({
     ikosa: false,
     ubutumwa: 'Seriveri irakora neza!',
-    igihe: new Date().toISOString()
+    igihe: new Date().toISOString(),
+    services: {
+      database: 'MySQL',
+      ussd: 'Active',
+      firebase: 'Connected'
+    }
   });
+});
+
+// USSD webhook endpoint (for telecom providers)
+app.post('/webhook/ussd', (req, res) => {
+  // Forward to USSD handler
+  req.url = '/ussd';
+  ussdRoutes(req, res);
 });
 
 // Error handling middleware
@@ -96,8 +118,10 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`🚀 Seriveri iratangira kuri port ${PORT}`);
       console.log(`📱 API: http://localhost:${PORT}/api`);
+      console.log(`📞 USSD: http://localhost:${PORT}/ussd`);
       console.log(`💾 Database: MySQL`);
       console.log(`🔐 Security: JWT + bcrypt`);
+      console.log(`📲 Mobile: Android + iOS ready`);
     });
   } catch (error) {
     console.error('❌ Ikosa mu gutangiza seriveri:', error);
